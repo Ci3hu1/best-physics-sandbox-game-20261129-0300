@@ -334,8 +334,12 @@ function drawToolbar(ctx, builder, mode, challenge) {
   }
   // Title + budget + mode, right under the toolbar, big and readable.
   ctx.textAlign = 'left';
-  ctx.fillStyle = PALETTE.text;
+  ctx.strokeStyle = 'rgba(20,28,40,0.9)';
+  ctx.lineWidth = 6;
+  ctx.lineJoin = 'round';
   ctx.font = `bold 26px ${FONT}`;
+  ctx.strokeText('JEMBATAN RUNTUH', 18, 110);
+  ctx.fillStyle = PALETTE.text;
   ctx.fillText('JEMBATAN RUNTUH', 18, 110);
   ctx.font = `bold 17px ${FONT}`;
   ctx.fillStyle = PALETTE.muted;

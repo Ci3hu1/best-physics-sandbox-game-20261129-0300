@@ -104,18 +104,21 @@ export function stageShot(name, game) {
     timberTower(world, builder);
     const keg = spawnBall(world, 'bomb', 190, 400);
     builder.parts.push({ kind: 'bomb', nodes: [keg] });
+    const keg2 = spawnBall(world, 'bomb', 705, 430);
+    builder.parts.push({ kind: 'bomb', nodes: [keg2] });
     const load = spawnBall(world, 'weight', 640, 380);
     builder.parts.push({ kind: 'weight', nodes: [load] });
     runSteps(world, 55);
     detonate(world, keg);
-    runSteps(world, 26);
+    detonate(world, keg2);
+    runSteps(world, 45);
     game.message = 'The tower comes down — every joint you built, breaking in turn.';
     return { screen: SCREEN_PLAY };
   }
   if (name === 'vehicle') {
     trussBridge(world, builder);
-    spawnVehicle(world, builder, 250, 410);
-    runSteps(world, 200, 1);
+    spawnVehicle(world, builder, 600, 410);
+    runSteps(world, 6, 1);
     game.message = 'The cart rolls across your bridge — drive it with ← →';
     return { screen: SCREEN_PLAY };
   }
